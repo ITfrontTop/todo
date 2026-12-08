@@ -56,7 +56,7 @@ const searchTodo = (todoList, searchQuery) => {
   );
 };
 
-const todoList = JSON.parse(localStorage.getItem('todos')) || [];
+let todoList = JSON.parse(localStorage.getItem('todos')) || [];
 
 const generateID = () => crypto.randomUUID();
 
@@ -140,6 +140,7 @@ container.addEventListener('change', (e) => {
   const todoItemCheckbox = todoList.find((item) => item.id === todoId);
   if (!todoItemCheckbox) return;
 
+  // completedTodo(checkboxBtn, todoItemCheckbox.id);
   completedTodo(checkboxBtn, todoItemCheckbox);
 });
 
@@ -180,9 +181,17 @@ const addTodoItem = () => {
   }
 };
 
+// const completedTodo = (todoCheckbox, todoId) => {
+//   return todoList.map((todo) => {
+//     if (todo.id === todoId) {
+//       return { ...todo, completed: !todo.completed };
+//     }
+//     return todo;
+//   });
+// };
+
 const completedTodo = (todoCheckbox, todo) => {
   todo.completed = todoCheckbox.checked;
-
   saveAndUpdate();
 };
 
