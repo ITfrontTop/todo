@@ -211,7 +211,6 @@ const addTodoItem = () => {
 const completedTodo = (todoList, completedId) => {
   return todoList.map((todo) => {
     if (todo.id === completedId) {
-      console.log(todo);
       return { ...todo, completed: !todo.completed };
     }
     return todo;
@@ -288,22 +287,31 @@ const filteredTasks = (todoList, state) => {
 };
 
 // ------------------------------------
-const clearCompletedTodo = () => {
-  const isHaveCompletedTasks = todoList.some(({ completed }) => completed);
-
-  if (!isHaveCompletedTasks) return;
-
-  // filter active todo
-  const activeTodo = todoList.filter(({ completed }) => !completed);
-
-  // delete and added active todo
-  todoList.splice(0);
-  todoList.push(...activeTodo);
-
-  saveAndUpdate();
+const clearCompletedTodo = (todoList) => {
+  return todoList.filter(({ completed }) => !completed);
 };
 
-clearCompletedBtn.addEventListener('click', clearCompletedTodo);
+clearCompletedBtn.addEventListener('click', () => {
+  todoList = clearCompletedTodo(todoList);
+  saveAndUpdate();
+});
+
+// const clearCompletedTodo = () => {
+//   const isHaveCompletedTasks = todoList.some(({ completed }) => completed);
+
+//   if (!isHaveCompletedTasks) return;
+
+//   // filter active todo
+//   const activeTodo = todoList.filter(({ completed }) => !completed);
+
+//   // delete and added active todo
+//   todoList.splice(0);
+//   todoList.push(...activeTodo);
+
+//   saveAndUpdate();
+// };
+
+// clearCompletedBtn.addEventListener('click', clearCompletedTodo);
 
 const getVisibleTodos = (todoList, stateTodo, searchQuery) => {
   return searchTodo(filteredTasks(todoList, stateTodo), searchQuery).toSorted(
