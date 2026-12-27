@@ -14,6 +14,9 @@ const btnAll = document.querySelector('[data-category-all]');
 const btnActive = document.querySelector('[data-category-active]');
 const btnCompleted = document.querySelector('[data-category-completed]');
 
+// main todoList
+let todoList = JSON.parse(localStorage.getItem('todos')) || [];
+
 // category change counter
 let stateTodo = 'all';
 
@@ -55,8 +58,6 @@ const searchTodo = (todoList, searchQuery) => {
     text.toLowerCase().includes(searchQuery)
   );
 };
-
-let todoList = JSON.parse(localStorage.getItem('todos')) || [];
 
 const generateID = () => crypto.randomUUID();
 
@@ -137,11 +138,12 @@ container.addEventListener('change', (e) => {
   if (!todoItemContainer) return;
   const todoId = todoItemContainer.dataset.id;
 
-  const todoItemCheckbox = todoList.find((item) => item.id === todoId);
-  if (!todoItemCheckbox) return;
+  // const todoItemCheckbox = todoList.find((item) => item.id === todoId);
+  // if (!todoItemCheckbox) return;
 
-  // completedTodo(checkboxBtn, todoItemCheckbox.id);
-  completedTodo(checkboxBtn, todoItemCheckbox);
+  todoList = completedTodo(todoList, todoId);
+  saveAndUpdate();
+  // completedTodo(checkboxBtn, todoItemCheckbox);
 });
 
 const createElementTodo = (element, elementClass) => {
@@ -181,19 +183,20 @@ const addTodoItem = () => {
   }
 };
 
-// const completedTodo = (todoCheckbox, todoId) => {
-//   return todoList.map((todo) => {
-//     if (todo.id === todoId) {
-//       return { ...todo, completed: !todo.completed };
-//     }
-//     return todo;
-//   });
-// };
-
-const completedTodo = (todoCheckbox, todo) => {
-  todo.completed = todoCheckbox.checked;
-  saveAndUpdate();
+const completedTodo = (todoList, completedId) => {
+  return todoList.map((todo) => {
+    if (todo.id === completedId) {
+      console.log(todo);
+      return { ...todo, completed: !todo.completed };
+    }
+    return todo;
+  });
 };
+
+// const completedTodo = (todoCheckbox, todo) => {
+//   todo.completed = todoCheckbox.checked;
+//   saveAndUpdate();
+// };
 
 addTodoBtn.addEventListener('click', addTodoItem);
 input.addEventListener('keydown', (e) => {
