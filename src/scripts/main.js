@@ -85,7 +85,13 @@ container.addEventListener('click', (e) => {
     const todoId = todoItemContainer.dataset.id;
 
     if (deleteBtn) {
-      removeTodo(todoId);
+      // removeTodo(todoId);
+
+      if (todoId === editingTodo.id) {
+        resetEditingTodo();
+      }
+      todoList = removeTodo(todoList, todoId);
+      saveAndUpdate();
     }
 
     if (editBtn) {
@@ -170,18 +176,37 @@ const counterTodo = () => {
 };
 
 const addTodoItem = () => {
+  if (!input.value.trim()) return todoList;
+
   if (input.value.trim()) {
-    todoList.push({
-      id: generateID(),
-      text: input.value.trim().replace(/\s+/g, ' '),
-      completed: false
-    });
+    const newTodoList = [
+      ...todoList,
+      {
+        id: generateID(),
+        text: input.value.trim().replace(/\s+/g, ' '),
+        completed: false
+      }
+    ];
 
     input.value = '';
 
-    saveAndUpdate();
+    return newTodoList;
   }
 };
+
+// const addTodoItem = () => {
+//   if (input.value.trim()) {
+//     todoList.push({
+//       id: generateID(),
+//       text: input.value.trim().replace(/\s+/g, ' '),
+//       completed: false
+//     });
+
+//     input.value = '';
+
+//     saveAndUpdate();
+//   }
+// };
 
 const completedTodo = (todoList, completedId) => {
   return todoList.map((todo) => {
@@ -198,29 +223,47 @@ const completedTodo = (todoList, completedId) => {
 //   saveAndUpdate();
 // };
 
-addTodoBtn.addEventListener('click', addTodoItem);
+addTodoBtn.addEventListener('click', () => {
+  todoList = addTodoItem();
+  saveAndUpdate();
+});
+
 input.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
-    addTodoItem();
+    todoList = addTodoItem();
+    saveAndUpdate();
   }
 });
 
-const removeTodo = (id) => {
-  const todoIndex = todoList.findIndex((el) => el.id === id);
+// addTodoBtn.addEventListener('click', addTodoItem);
+// input.addEventListener('keydown', (e) => {
+//   if (e.key === 'Enter') {
+//     addTodoItem();
+//   }
+// });
 
-  if (todoIndex < 0) {
-    alert('Your task is not found!');
-    return;
-  }
-
-  todoList.splice(todoIndex, 1);
-
-  if (id === editingTodo.id) {
-    resetEditingTodo();
-  }
-
-  saveAndUpdate();
+const removeTodo = (todoList, id) => {
+  return todoList.filter((todo) => {
+    return todo.id !== id;
+  });
 };
+
+// const removeTodo = (id) => {
+//   const todoIndex = todoList.findIndex((el) => el.id === id);
+
+//   if (todoIndex < 0) {
+//     alert('Your task is not found!');
+//     return;
+//   }
+
+//   todoList.splice(todoIndex, 1);
+
+//   if (id === editingTodo.id) {
+//     resetEditingTodo();
+//   }
+
+//   saveAndUpdate();
+// };
 
 const removeAddClassActiveArray = (array, item) => {
   array.forEach((el) => {
