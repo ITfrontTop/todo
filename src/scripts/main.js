@@ -104,8 +104,10 @@ container.addEventListener('click', (e) => {
       render();
     }
 
+    // переделать !!!!!!!!!!!!!
     if (saveBtn) {
       const todoSaveItem = todoList.find((item) => item.id === todoId);
+
       if (!todoSaveItem) return;
 
       const editingTodoNormalized = editingTodo.text
@@ -115,8 +117,6 @@ container.addEventListener('click', (e) => {
         .trim()
         .replace(/\s+/g, ' ');
 
-      // if (editingTodoNormalized) return;
-
       if (editingTodoNormalized) {
         if (editingTodoNormalized === todoSaveItemNormalized) {
           resetEditingTodo();
@@ -124,7 +124,9 @@ container.addEventListener('click', (e) => {
           return;
         }
 
-        todoSaveItem.text = editingTodoNormalized;
+        todoList = todoList.map((todo) =>
+          todo.id === todoId ? { ...todo, text: editingTodoNormalized } : todo
+        );
         resetEditingTodo();
 
         saveAndUpdate();
@@ -178,35 +180,19 @@ const counterTodo = () => {
 const addTodoItem = () => {
   if (!input.value.trim()) return todoList;
 
-  if (input.value.trim()) {
-    const newTodoList = [
-      ...todoList,
-      {
-        id: generateID(),
-        text: input.value.trim().replace(/\s+/g, ' '),
-        completed: false
-      }
-    ];
+  const newTodoList = [
+    ...todoList,
+    {
+      id: generateID(),
+      text: input.value.trim().replace(/\s+/g, ' '),
+      completed: false
+    }
+  ];
 
-    input.value = '';
+  input.value = '';
 
-    return newTodoList;
-  }
+  return newTodoList;
 };
-
-// const addTodoItem = () => {
-//   if (input.value.trim()) {
-//     todoList.push({
-//       id: generateID(),
-//       text: input.value.trim().replace(/\s+/g, ' '),
-//       completed: false
-//     });
-
-//     input.value = '';
-
-//     saveAndUpdate();
-//   }
-// };
 
 const completedTodo = (todoList, completedId) => {
   return todoList.map((todo) => {
@@ -216,11 +202,6 @@ const completedTodo = (todoList, completedId) => {
     return todo;
   });
 };
-
-// const completedTodo = (todoCheckbox, todo) => {
-//   todo.completed = todoCheckbox.checked;
-//   saveAndUpdate();
-// };
 
 addTodoBtn.addEventListener('click', () => {
   todoList = addTodoItem();
@@ -234,35 +215,11 @@ input.addEventListener('keydown', (e) => {
   }
 });
 
-// addTodoBtn.addEventListener('click', addTodoItem);
-// input.addEventListener('keydown', (e) => {
-//   if (e.key === 'Enter') {
-//     addTodoItem();
-//   }
-// });
-
 const removeTodo = (todoList, id) => {
   return todoList.filter((todo) => {
     return todo.id !== id;
   });
 };
-
-// const removeTodo = (id) => {
-//   const todoIndex = todoList.findIndex((el) => el.id === id);
-
-//   if (todoIndex < 0) {
-//     alert('Your task is not found!');
-//     return;
-//   }
-
-//   todoList.splice(todoIndex, 1);
-
-//   if (id === editingTodo.id) {
-//     resetEditingTodo();
-//   }
-
-//   saveAndUpdate();
-// };
 
 const removeAddClassActiveArray = (array, item) => {
   array.forEach((el) => {
@@ -295,23 +252,6 @@ clearCompletedBtn.addEventListener('click', () => {
   todoList = clearCompletedTodo(todoList);
   saveAndUpdate();
 });
-
-// const clearCompletedTodo = () => {
-//   const isHaveCompletedTasks = todoList.some(({ completed }) => completed);
-
-//   if (!isHaveCompletedTasks) return;
-
-//   // filter active todo
-//   const activeTodo = todoList.filter(({ completed }) => !completed);
-
-//   // delete and added active todo
-//   todoList.splice(0);
-//   todoList.push(...activeTodo);
-
-//   saveAndUpdate();
-// };
-
-// clearCompletedBtn.addEventListener('click', clearCompletedTodo);
 
 const getVisibleTodos = (todoList, stateTodo, searchQuery) => {
   return searchTodo(filteredTasks(todoList, stateTodo), searchQuery).toSorted(
