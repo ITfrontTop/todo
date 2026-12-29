@@ -177,17 +177,21 @@ const counterTodo = () => {
     : (countTodo.textContent = 'no tasks left');
 };
 
-const addTodoItem = () => {
-  if (!input.value.trim()) return todoList;
+const createTodo = (id, text) => {
+  return {
+    id,
+    text,
+    completed: false
+  };
+};
 
-  const newTodoList = [
-    ...todoList,
-    {
-      id: generateID(),
-      text: input.value.trim().replace(/\s+/g, ' '),
-      completed: false
-    }
-  ];
+const normalizeTodoText = (str) => str.trim().replace(/\s+/g, ' ');
+
+const addTodoItem = () => {
+  const normalizedText = normalizeTodoText(input.value);
+  if (!normalizedText) return todoList;
+
+  const newTodoList = [...todoList, createTodo(generateID(), normalizedText)];
 
   input.value = '';
 
