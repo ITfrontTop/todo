@@ -187,15 +187,21 @@ const createTodo = (id, text) => {
 
 const normalizeTodoText = (str) => str.trim().replace(/\s+/g, ' ');
 
-const addTodoItem = () => {
-  const normalizedText = normalizeTodoText(input.value);
+// addTodoItem(todoList, input.value, generateID());
+
+const addTodoText = (todoList, text, id) => {
+  const normalizedText = normalizeTodoText(text);
   if (!normalizedText) return todoList;
 
-  const newTodoList = [...todoList, createTodo(generateID(), normalizedText)];
-
-  input.value = '';
+  const newTodoList = [...todoList, createTodo(id, normalizedText)];
 
   return newTodoList;
+};
+
+const addTodoItem = () => {
+  todoList = addTodoText(todoList, input.value, generateID());
+  input.value = '';
+  saveAndUpdate();
 };
 
 const completedTodo = (todoList, completedId) => {
@@ -208,14 +214,12 @@ const completedTodo = (todoList, completedId) => {
 };
 
 addTodoBtn.addEventListener('click', () => {
-  todoList = addTodoItem();
-  saveAndUpdate();
+  addTodoItem();
 });
 
 input.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
-    todoList = addTodoItem();
-    saveAndUpdate();
+    addTodoItem();
   }
 });
 
