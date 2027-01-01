@@ -187,8 +187,6 @@ const createTodo = (id, text) => {
 
 const normalizeTodoText = (str) => str.trim().replace(/\s+/g, ' ');
 
-// addTodoItem(todoList, input.value, generateID());
-
 const addTodoText = (todoList, text, id) => {
   const normalizedText = normalizeTodoText(text);
   if (!normalizedText) return todoList;
@@ -199,7 +197,14 @@ const addTodoText = (todoList, text, id) => {
 };
 
 const addTodoItem = () => {
-  todoList = addTodoText(todoList, input.value, generateID());
+  // const oldLength = todoList.length;
+  if (!normalizeTodoText(input.value)) return;
+  const newTodoList = addTodoText(todoList, input.value, generateID());
+  // const newLength = newTodoList.length;
+
+  if (!newTodoList) return;
+
+  todoList = newTodoList;
   input.value = '';
   saveAndUpdate();
 };
