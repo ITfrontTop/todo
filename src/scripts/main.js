@@ -104,7 +104,6 @@ container.addEventListener('click', (e) => {
       render();
     }
 
-    // переделать !!!!!!!!!!!!!
     if (saveBtn) {
       const todoSaveItem = todoList.find((item) => item.id === todoId);
 
@@ -146,12 +145,8 @@ container.addEventListener('change', (e) => {
   if (!todoItemContainer) return;
   const todoId = todoItemContainer.dataset.id;
 
-  // const todoItemCheckbox = todoList.find((item) => item.id === todoId);
-  // if (!todoItemCheckbox) return;
-
-  todoList = completedTodo(todoList, todoId);
+  todoList = completedTodo(todoList, todoId, checkboxBtn.checked);
   saveAndUpdate();
-  // completedTodo(checkboxBtn, todoItemCheckbox);
 });
 
 const createElementTodo = (element, elementClass) => {
@@ -189,30 +184,30 @@ const normalizeTodoText = (str) => str.trim().replace(/\s+/g, ' ');
 
 const addTodoText = (todoList, text, id) => {
   const normalizedText = normalizeTodoText(text);
-  if (!normalizedText) return todoList;
+
+  if (!normalizedText) return { todoList, added: false };
 
   const newTodoList = [...todoList, createTodo(id, normalizedText)];
-
-  return newTodoList;
+  return {
+    todoList: newTodoList,
+    added: true
+  };
 };
 
 const addTodoItem = () => {
-  // const oldLength = todoList.length;
-  if (!normalizeTodoText(input.value)) return;
-  const newTodoList = addTodoText(todoList, input.value, generateID());
-  // const newLength = newTodoList.length;
+  const result = addTodoText(todoList, input.value, generateID());
 
-  if (!newTodoList) return;
+  if (!result.added) return;
 
-  todoList = newTodoList;
+  todoList = result.todoList;
   input.value = '';
   saveAndUpdate();
 };
 
-const completedTodo = (todoList, completedId) => {
+const completedTodo = (todoList, completedId, isChecked) => {
   return todoList.map((todo) => {
     if (todo.id === completedId) {
-      return { ...todo, completed: !todo.completed };
+      return { ...todo, completed: isChecked };
     }
     return todo;
   });
